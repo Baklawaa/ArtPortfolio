@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marin Lachenaud — Portfolio 2026–2027</title>
+  <meta name="description" content="Portfolio de Marin Lachenaud, saison 2026–2027 : peinture, dessin, fusain. Une visite en 3D, salle par salle, dans un musée imaginaire.">
+  <meta name="theme-color" content="#0a0908">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Marin Lachenaud — Portfolio 2026–2027">
+  <meta property="og:description" content="Une visite en 3D, salle par salle : peinture, dessin, fusain.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+  <link rel="preload" href="assets/scene/musee.glb" as="fetch" crossorigin>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Chargement -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <p class="loader__mono" aria-hidden="true"><span>M</span><span>L</span></p>
+      <p class="loader__name">Marin Lachenaud</p>
+      <div class="loader__bar"><i></i></div>
+      <p class="loader__meta"><span>Ouverture du musée</span><span class="loader__pct">0</span></p>
+    </div>
+  </div>
+
+  <!-- Entete -->
+  <header class="hud">
+    <a class="hud__brand" href="#" data-goto="entree" aria-label="Retour à l'entrée">
+      <span class="hud__name">Marin Lachenaud</span>
+      <span class="hud__season">Portfolio · 2026 — 2027</span>
+    </a>
+    <button class="hud__menu" type="button" aria-expanded="false" aria-controls="plan">
+      <span>Plan du musée</span><i aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <nav class="rail" aria-label="Salles du musée"></nav>
+  <p class="room" aria-live="polite"><span class="room__num"></span><span class="room__label"></span></p>
+  <p class="cue"><span>Faites défiler pour entrer</span><i aria-hidden="true"></i></p>
+
+  <!-- Panneaux synchronises avec la visite -->
+  <main id="panels">
+    <h1 class="visually-hidden">Marin Lachenaud — Portfolio 2026–2027</h1>
+
+    <section class="panel panel--hero" data-stop="entree">
+      <p class="eyebrow">Musée imaginaire · Saison 2026 — 2027</p>
+      <p class="hero__line">Peinture, dessin, fusain.<br><em>Une œuvre par salle, une lumière par œuvre.</em></p>
+    </section>
+
+    <section class="panel panel--intro" data-stop="galerie">
+      <p class="eyebrow">Salle II</p>
+      <h2 class="display">La galerie</h2>
+      <p class="lede">Trois œuvres. Deux murs encore libres.<br>Chaque alcôve a sa couleur, sa lumière, et un effet qui prolonge l'œuvre.</p>
+    </section>
+
+    <!-- panneaux des oeuvres generes depuis js/config.js -->
+
+    <section class="panel panel--about" data-stop="apropos">
+      <p class="eyebrow">À propos</p>
+      <h2 class="display">Marin<br><em>Lachenaud</em></h2>
+      <p class="lede">Je peins et je dessine : acrylique, graphite, fusain. Ce musée réunit les œuvres de la saison 2026 — 2027. Chaque salle a été pensée pour son œuvre, du mur à la lumière.</p>
+      <ul class="index"></ul>
+    </section>
+
+    <section class="panel panel--end" data-stop="fin">
+      <p class="eyebrow">Fin de la visite</p>
+      <h2 class="display">Merci<br><em>de votre visite.</em></h2>
+      <div class="contact"></div>
+      <button class="btn" type="button" data-goto="entree">Revenir à l'entrée <i aria-hidden="true">↑</i></button>
+      <p class="credits">© 2026 Marin Lachenaud · Musée modélisé et éclairé dans Blender, visité avec three.js</p>
+    </section>
+  </main>
+
+  <!-- Plan du musee -->
+  <div id="plan" class="plan" hidden>
+    <div class="plan__inner">
+      <p class="eyebrow">Plan du musée</p>
+      <ol class="plan__list"></ol>
+    </div>
+  </div>
+
+  <!-- Visionneuse -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lightbox__close" type="button" aria-label="Fermer">Fermer <i aria-hidden="true">×</i></button>
+    <figure>
+      <img alt="">
+      <figcaption><span class="lb__title"></span><span class="lb__meta"></span></figcaption>
+    </figure>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span></span></div>
+  <div id="scroll-space" aria-hidden="true"></div>
+
+  <!-- Version sans WebGL -->
+  <section id="fallback" hidden>
+    <h2 class="display">Marin <em>Lachenaud</em></h2>
+    <p class="eyebrow">Portfolio · 2026 — 2027</p>
+    <div class="fallback__list"></div>
+  </section>
+
+  <noscript><p class="noscript">Ce portfolio est une visite en 3D : activez JavaScript pour entrer dans le musée.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
